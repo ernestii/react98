@@ -1,6 +1,6 @@
 # react98
 
-A React for C on Windows 98. Components, hooks, JSX and flexbox, in one header, over the real buttons and fields of the real system.
+A React for C on Windows 98. Components, hooks and flexbox in one header, over the real buttons and fields of the system, and a small translator for the JSX.
 
 ![A to-do list in a Windows 98 window](docs/todo.png)
 
