@@ -1,4 +1,4 @@
-/* A string that grows */
+/* A string that grows.  MIT, see LICENSE. */
 #include "app.h"
 
 void str_add(Str *s, const char *d, int n)

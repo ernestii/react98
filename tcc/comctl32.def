@@ -1,3 +1,4 @@
+; The one function of comctl32.dll that react98.h calls.  MIT, see LICENSE.
 LIBRARY comctl32.dll
 
 EXPORTS

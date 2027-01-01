@@ -1,4 +1,5 @@
-/* TinyCC 0.9.27 comes without commctrl.h.  This is the part of it that react98.h uses. */
+/* TinyCC 0.9.27 comes without commctrl.h.  This is the part of it that react98.h uses.
+   MIT, see LICENSE. */
 #ifndef _COMMCTRL_H
 #define _COMMCTRL_H
 #include <windows.h>

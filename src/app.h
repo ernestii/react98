@@ -1,5 +1,5 @@
 /* What jsx.c needs: a string that grows, and its own declaration.
-   In Code 98, where jsx.c comes from, app.h has much more in it. */
+   In Code 98, where jsx.c comes from, app.h has much more in it.  MIT, see LICENSE. */
 #ifndef APP_H
 #define APP_H
 #include <string.h>

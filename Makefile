@@ -1,5 +1,5 @@
 # make             jsx98, the translator, for this computer
-# make test        its tests
+# make test        its tests, and the programs in the docs: with TinyCC and MinGW-w64, if they are there
 # make examples    the examples as .exe files, with MinGW-w64: for Windows of today
 # make examples98  the same with TinyCC: for Windows 98.  TCC= is a TinyCC 0.9.27 that makes Windows programs
 #                  react.exe and flex.exe are tests: run them in Windows, they write react.txt and flex.txt
@@ -19,6 +19,7 @@ test: jsx98
 	$(CC) -g $(WARN) -fsanitize=address,undefined -o build/jsxtest test/jsx.c src/jsx.c src/str.c
 	build/jsxtest
 	test/cli.sh
+	TCC="$(TCC)" MINGW="$(MINGW)" test/docs.sh
 
 examples: $(NAMES:%=build/gcc/%.exe)
 examples98: $(NAMES:%=build/tcc/%.exe) build/tcc/react.exe build/tcc/flex.exe
@@ -37,7 +38,7 @@ build/gcc/%.exe: build/c/%.c react98.h
 	$(MINGW) -Os -s -I. -mwindows -o $@ $< $(LIBS)
 build/tcc/%.exe: build/c/%.c react98.h tcc/commctrl.h tcc/comctl32.def
 	@mkdir -p build/tcc
-	$(TCC) -I. -Itcc -Ltcc -Wl,-subsystem=windows -o $@ $< $(LIBS)
+	$(TCC) -I. -Itcc -Ltcc -o $@ $< $(LIBS)
 
 clean:
 	rm -rf build jsx98 jsx98.exe

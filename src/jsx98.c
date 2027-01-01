@@ -1,5 +1,6 @@
 /* jsx98 IN.c OUT.c: JSX in, plain C out.  A file without JSX goes through as it is.
-   Exit code: 0 done, 1 an error in the JSX (IN.c:LINE: error: ...), 2 a file could not be read or written. */
+   Exit code: 0 done, 1 an error in the JSX (IN.c:LINE: error: ...), 2 a file could not be read or written.
+   MIT, see LICENSE. */
 #include <stdio.h>
 #include <stdlib.h>
 #include "app.h"
