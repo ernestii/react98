@@ -260,8 +260,6 @@ my.c:1: error: JSX: нужно свойство bind={...} у Checkbox
 - An element is not a value. It can't be kept in a variable or given to a function.
 - No `{...props}`, no `style`, no `className`, no `map`. A loop is a `for`.
 - A property is in `"quotes"` or in `{brackets}`, and there are at most 24 of them.
-- Words that end in a letter or a digit can't stand right before an element in a box: `<Row>Name <Input bind={name} /></Row>` is taken for "less than". Write `<Text>Name</Text>`.
-- A percent sign in `{"quotes"}` inside of words is not safe: `{"50%"}`. Write it as it is, 50%.
 - Never leave a box with `return`, `break` or `goto`. A `continue` or `break` of your own loop inside the box is fine.
 
 Next: [How it works](how-it-works.md).

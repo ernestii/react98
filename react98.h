@@ -37,7 +37,9 @@
               What is left is shared out by Grow.  What does not fit is taken from everything that can be smaller:
               fields, lists and texts, but not buttons and not what has a Width or Height; Shrink(1) lets those too, Shrink(0) forbids.
    Hooks:     useState(type, first)   useBuffer(bytes)   useInterval(ms): 1 at every tick   useEffect(number): 1 at first and when it changes
-   Call hooks always in the same order, not inside an if.  Say(text) shows a message.  redraw() asks for one more look. */
+   Call hooks always in the same order, not inside an if.  Say(text) shows a message.  redraw() asks for one more look.
+
+   MIT license, Copyright (c) 2027 Ernest Iliiasov, https://github.com/ernestii/react98 */
 #ifndef REACT98_H
 #define REACT98_H
 #include <windows.h>

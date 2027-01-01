@@ -55,6 +55,9 @@ int main(int n, char **v)
 	want("<Row justify=\"space-between\" align={x ? \"end\" : \"start\"} wrap gap={4}/>", "{ Gap(4); Justify(\"space-between\"); Align(x ? \"end\" : \"start\"); Wrap(1); Row { } }");
 	want("<Input bind={b} shrink={0}/>", "{ Shrink(0); int r98_e = Input((b), sizeof (b)); if (r98_e == ENTER) {} if (r98_e == CHANGED) {} }");
 	bad("<Row justify=\"middle\"/>", "between"); bad("<Row align/>", "stretch"); bad("<Row align=\"between\"/>", "stretch"); bad("<Button wrap>a</Button>", "wrap"); bad("<Row justify=\"\"/>", "center");
+	want("<Row>Name <Input bind={b}/></Row>", "{ Row { Text(\"Name\"); { int r98_e = Input((b), sizeof (b)); if (r98_e == ENTER) {} if (r98_e == CHANGED) {} } } }");
+	want("<Text>{\"50% off\"}</Text>", "{ Text(\"50%% off\"); }");
+	want("<Text>{\"a\\\"b\"} {n}</Text>", "{ Text(\"a\\\"b %s\", r98_str(n)); }");
 	plain("if (a <B && c> d) x = (y) <MAX; for (i = 0; i <N; i++) ;"); plain("char *s = \"<Row>\"; // <Row>\n/* <Row/> */"); plain("#include <Windows.h>");
 	bad("<Row><Text>a</Row>", "prog.c:2: error"); bad("\n\n<Row>", "prog.c:4:"); bad("<Row colour={1}/>", "colour"); bad("<Row><b>x</b></Row>", "с большой"); bad("<Button onClick=5>x</Button>", "скобках"); bad("<Text>a<Line/></Text>", "только слова"); bad("<Checkbox>a</Checkbox>", "bind");
 	{       /* any piece cut out of a real program must not hang or crash */

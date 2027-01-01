@@ -1,6 +1,8 @@
 /* JSX into C.  <Button onClick={() => (*n)++}>More</Button> becomes if (Button("More")) { (*n)++; }
    See kit/react98.h for what the C means.  #line keeps the numbers of the lines as the person wrote them,
-   so errors and crashes point at the JSX. */
+   so errors and crashes point at the JSX.
+
+   MIT license, Copyright (c) 2027 Ernest Iliiasov, https://github.com/ernestii/react98 */
 #include "app.h"
 
 static const char *S, *E;       /* the whole source */
@@ -209,7 +211,8 @@ static const char *words(const char *p, const char *e, int mixed)
 			if (gap == 1 && any) str_adds(&f, " ");
 			gap = 0; any = 1;
 			if (*a == '"' && skip(past(a, q), q) == q) {    /* {" "} */
-				str_add(&f, a + 1, (int)(past(a, q) - a) - 2);
+				const char *c, *z = past(a, q) - 1;
+				for (c = a + 1; c < z; c++) if (*c == '%') str_adds(&f, "%%"); else str_add(&f, c, 1);
 			} else {
 				str_adds(&f, "%s"); str_adds(&args, ", r98_str(");
 				keep = o; o = args; expr(a, q); args = o; o = keep;
@@ -298,7 +301,7 @@ static const char *children(const char *p, const char *e, Tag *t)
 	while (!failed) {
 		p = skip(p, e);
 		if (p >= e || (*p == '<' && p + 1 < e && p[1] == '/')) return end_tag(p, e, t);
-		if (starts(p, e) || (*p == '<' && p + 1 < e && p[1] == '>')) p = element(p, e);
+		if (*p == '<' && p + 1 < e && (upper(p[1]) || p[1] == '>')) p = element(p, e);          /* after words too: nothing is compared here */
 		else if (*p == '<') fail(p, "имена элементов начинаются с большой буквы: <Row>, <Button>", 0, 0);
 		else if (*p == '{') {
 			const char *q = closing(p, e);
